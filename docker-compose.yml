@@ -1,0 +1,38 @@
+services:
+  ai-server:
+    build: ./ai-analyzer
+    container_name: ai-dev
+    working_dir: /app
+    
+    volumes:
+    - "C:/dev/docker-container/ai-analyzer:/app"
+    - shared-frames:/app/frames  #  추가: 프레임 공유 폴더
+
+    ports:
+      - "5000:5000"
+    depends_on:
+      - rtmp-server
+    networks:
+      - ai_network
+
+
+  rtmp-server:
+    image: my-rtmp-server:2.0   # <-- 기존 이미지 사용
+    #build: ./my-rtmp-server
+    container_name: rtmp-server
+    ports:
+      - "1935:1935"   # RTMP 송출 포트 (OBS 등에서 방송 송출용)
+      - "8080:80"     # 웹 대시보드 / 상태 페이지
+    networks:
+      - ai_network
+    volumes:
+      - ./my-rtmp-server/nginx.conf:/etc/nginx/nginx.conf  #  추가: nginx 설정 파일
+      - shared-frames:/app/frames           # 추가: 프레임 공유 폴더
+      
+volumes:
+  shared-frames:  #  추가: 두 컨테이너가 공유하는 볼륨 정의
+
+
+networks:
+  ai_network:
+    driver: bridge

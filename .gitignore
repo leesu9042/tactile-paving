@@ -1,0 +1,14 @@
+frames/
+**/frames/
+results/
+*.tar
+
+*.mp4
+*.flv
+*.jpg
+*.png
+
+.env
+.env.*
+__pycache__/
+*.pyc

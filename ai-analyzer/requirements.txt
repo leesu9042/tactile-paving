@@ -1,0 +1,49 @@
+# API Server
+fastapi
+uvicorn[standard]
+python-multipart
+
+# Deep Learning (CPU 버전)
+torch>=2.0.0
+torchvision>=0.15.0
+torchaudio>=2.0.0
+
+# Computer Vision
+opencv-python-headless>=4.8.0
+
+# Segmentation
+segmentation-models-pytorch>=0.3.3
+
+# Image Processing
+Pillow>=10.0.0
+albumentations==1.4.7
+scikit-image>=0.21.0
+pandas>=2.0.0
+pyyaml>=6.0
+requests>=2.31.0
+
+# Scientific & Utilities
+numpy>=1.24.0
+scipy>=1.11.0
+matplotlib>=3.7.0
+tqdm>=4.65.0
+
+# 파일 시스템 감시
+watchdog>=3.0.0
+
+# YOLO (v8 최신 버전)
+ultralytics>=8.3.0
+seaborn>=0.12.0
+
+
+ultralytics
+gitpython>=3.1.30
+torch
+numpy
+opencv-python
+Pillow
+PyYAML
+requests
+tqdm
+psutil
+
